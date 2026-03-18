@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Slider</title>
+    <link rel="icon" href="web_icon.png">
+</head>
+<body>
+    <div class="main">
+        <div class="card active">
+            <div class="img-border">
+                <img src="death-night.jpg" alt="" srcset="">
+            </div>
+            <h3>DEATH NIGHT</h3>
+            <div class="content">
+                <details>
+                    <summary>See Details</summary>
+                    <div class="text">
+                        <p><span>"I've returned to claim my throne!" - Shane</span></p>
+                        <p>A powerful lord who nearly conquered the world, Shane grew obsessed with immortality in his older years. Finally, he led his army on a journey in search of eternal life. Immortality in his older years, he led his army on a journey in search of eternal life. No one knows what Shane and his men faced on their journey. But one thing is certain, shane retured alone and undead.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="btn-box">
+            <button class="prev">Prev</button>
+            <button class="next">Next</button>
+        </div> <!--card1-->
+
+        <div class="card">
+            <div class="img-border">
+                <img src="demon-slayer.jpg" alt="" srcset="">
+            </div>
+            <h3>DEMON SLAYER</h3>
+            <div class="content">
+                <details>
+                    <summary>See Details</summary>
+                    <div class="text">
+                        <p><span>"Miltina, I shall see you again in death..." - Shroud</span></p>
+                        <p>Shroud is the second son of the Hailors family and a fearsome warrior. His life changed forever when he fell in love with Miltina, a female Elf who rekinled kindness in him. but their blissful days ended when she perished in a fire set off by shroud's foes. Torn by grief, Shroud surrendered to Infinity's will for the power to avenge his lost love.</p>
+                    </div>
+                </details>
+            </div>
+        </div> <!--card2-->
+
+        <div class="card">
+            <div class="img-border">
+                <img src="night-raven.jpg" alt="" srcset="">
+            </div>
+            <h3>NIGHT RAVEN</h3>
+            <div class="content">
+                <details>
+                    <summary>See Details</summary>
+                    <div class="text">
+                        <p><span>"Why do we exist?" - Icarus</span></p>
+                        <p>Ravens are a rare species scattered across the world. Icarus is a Raven who yearns to meet his own kind. But when this desire nearly destroyed his friend Coral, he lost himself to despair and guilt.</p>
+                        <p>Eversince, he soars above the world in search of a way to redeem himself.</p>
+                    </div>
+                </details>
+            </div>
+        </div> <!--card3-->
+
+        <div class="card">
+            <div class="img-border">
+                <img src="rose-night.jpg" alt="" srcset="">
+            </div>
+            <h3>ROSE NIGHT</h3>
+            <div class="content">
+                <details>
+                    <summary>See Details</summary>
+                    <div class="text">
+                        <p><span>"War will doom us all!" - Joan</span></p>
+                        <p>Was little and her father is always busy with war affairs. So she dreams of becoming a knight to stay by her father's side. While sneaking out to the forest one day, she met Sparky Background and Felicia. Together, they saved the forest from an ordeal.Thus, the pixie queen knighted Joan, bestowing her a sword and shield. The rose symbol on the shield signifies her love for peace.</p>
+                    </div>
+                </details>
+            </div>
+        </div> <!--card4-->
+        <div class="btn-box">
+            <button class="prev" onclick="prev()">Prev</button>
+            <button class="next" onclick="next()">Next</button>
+        </div>
+    </div>
+</body>
+<script>
+    let card = document.querySelectorAll(".card");
+    let current = 0;
+
+    function closeDetails() {
+        document.querySelectorAll("details").forEach(detail => {
+            detail.removeAttribute("open");
+        });
+    };
+
+    function prev() {
+        closeDetails();
+        card[current].classList.remove("active");
+        current = (current + 1) % card.length;
+        card[current].classList.add("active");
+    };
+
+    function next() {
+        closeDetails();
+        card[current].classList.remove("active");
+        current = (current - 1 + card.length) % card.length;
+        card[current].classList.add("active");
+    };
+</script>
+</html>
